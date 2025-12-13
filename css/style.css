@@ -1,52 +1,73 @@
-/* Premium Portfolio Styles - Enhanced */
+/* Modern Premium Portfolio Styles - Redesigned 2024 */
 
-/* 1. Variables & Design System */
+/* ========================================
+   1. CSS Variables & Design System
+   ======================================== */
 :root {
-  /* Light Theme */
-  --bg-color: #f8fafc;
+  /* Colors - Light Theme */
+  --bg-color: #fafbff;
+  --bg-secondary: #f0f4ff;
   --bg-card: #ffffff;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --primary: #6366f1; /* Indigo 500 */
+  --text-main: #0a0e27;
+  --text-muted: #5f6c8f;
+  --primary: #6366f1;
   --primary-hover: #4f46e5;
-  --accent: #ec4899; /* Pink 500 */
-  --border-color: #e2e8f0;
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.5);
+  --primary-light: #818cf8;
+  --accent: #ec4899;
+  --accent-light: #f472b6;
+  --success: #10b981;
+  --border-color: #e5e9f5;
   
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 16px -4px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 40px -8px rgba(15, 23, 42, 0.12);
+  --shadow-xl: 0 24px 48px -12px rgba(99, 102, 241, 0.25);
+  
+  /* Glass Effect */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  
+  /* Typography */
   --font-heading: 'Outfit', sans-serif;
   --font-body: 'Inter', sans-serif;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-accent: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
 }
 
-[data-theme="dark"] { /* Changed class to attribute for better specificity if needed, but will also supoprt body.dark-mode */
-  --bg-color: #0f172a; /* Slate 900 */
-  --bg-card: #1e293b; /* Slate 800 */
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --primary: #818cf8; /* Indigo 400 */
+/* Dark Theme */
+[data-theme="dark"],
+body.dark-mode {
+  --bg-color: #0a0e27;
+  --bg-secondary: #111536;
+  --bg-card: #151935;
+  --text-main: #f1f5ff;
+  --text-muted: #a0acd7;
+  --primary: #818cf8;
   --primary-hover: #6366f1;
+  --primary-light: #a5b4fc;
   --accent: #f472b6;
-  --border-color: #334155;
-  --glass-bg: rgba(30, 41, 59, 0.7);
+  --accent-light: #fbcfe8;
+  --success: #34d399;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 16px -4px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 24px 48px -12px rgba(99, 102, 241, 0.4);
+  --glass-bg: rgba(21, 25, 53, 0.6);
   --glass-border: rgba(255, 255, 255, 0.1);
 }
 
-body.dark-mode {
-    --bg-color: #0b0f19; /* Deep dark */
-    --bg-card: rgba(30, 41, 59, 0.4); /* Glassy card */
-    --text-main: #f1f5f9;
-    --text-muted: #94a3b8;
-    --primary: #a78bfa; /* Violet 400 */
-    --primary-hover: #8b5cf6;
-    --border-color: rgba(255, 255, 255, 0.1);
-    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.5);
-}
-
-/* 2. Reset & Base */
-* {
+/* ========================================
+   2. Reset & Base Styles
+   ======================================== */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -54,25 +75,67 @@ body.dark-mode {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-primary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-hover);
 }
 
 body {
   font-family: var(--font-body);
   background-color: var(--bg-color);
   color: var(--text-main);
-  line-height: 1.6;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  line-height: 1.7;
+  transition: background-color 0.4s ease, color 0.4s ease;
   overflow-x: hidden;
+  position: relative;
 }
 
-h1, h2, h3, h4, .logo, .btn {
+/* Animated background gradient */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.03) 0%, transparent 50%),
+              radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.03) 0%, transparent 50%);
+  animation: gradientShift 20s ease infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes gradientShift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-10%, -10%) rotate(5deg); }
+}
+
+h1, h2, h3, h4, h5, h6, .logo, .btn {
   font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 a {
   text-decoration: none;
   color: inherit;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 ul {
@@ -82,9 +145,12 @@ ul {
 img {
   max-width: 100%;
   display: block;
+  height: auto;
 }
 
-/* 3. Layout Utilities */
+/* ========================================
+   3. Layout Utilities
+   ======================================== */
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -92,31 +158,37 @@ img {
 }
 
 .section-padding {
-  padding: 6rem 0;
+  padding: 7rem 0;
 }
 
 .text-center {
   text-align: center;
 }
 
-/* 4. Navigation */
+.remove-bottom-padding {
+  padding-bottom: 0 !important;
+}
+
+/* ========================================
+   4. Navigation - Ultra Modern
+   ======================================== */
 .site-header {
   position: fixed;
   top: 0;
   width: 100%;
   z-index: 1000;
-  padding: 1.2rem 0;
-  background: rgba(var(--bg-color), 0.8); /* Fallback */
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  padding: 1.5rem 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid transparent;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .site-header.scrolled {
-  background: var(--bg-card);
+  background: var(--glass-bg);
   border-bottom: 1px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
   padding: 1rem 0;
 }
 
@@ -127,17 +199,24 @@ img {
 }
 
 .logo {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 800;
-  letter-spacing: -0.5px;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
+  letter-spacing: -1px;
+  background: var(--gradient-primary);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05) rotate(-2deg);
 }
 
 .nav-links {
   display: flex;
-  gap: 2rem;
+  gap: 2.5rem;
   align-items: center;
 }
 
@@ -145,6 +224,24 @@ img {
   font-weight: 500;
   color: var(--text-muted);
   font-size: 0.95rem;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
 }
 
 .nav-links a:hover, .nav-links a.active {
@@ -161,30 +258,31 @@ img {
   justify-content: center;
   padding: 0.5rem;
   border-radius: 50%;
-  transition: background 0.2s;
+  transition: all 0.3s ease;
 }
 
 #theme-toggle-button:hover {
-  background: rgba(128, 128, 128, 0.1);
+  background: rgba(99, 102, 241, 0.1);
+  transform: rotate(20deg) scale(1.1);
 }
 
 .hamburger {
-    width: 24px;
-    height: 2px;
-    background: var(--text-main);
-    position: relative;
-    transition: all 0.3s;
+  width: 24px;
+  height: 2px;
+  background: var(--text-main);
+  position: relative;
+  transition: all 0.3s;
 }
 
 .hamburger::before,
 .hamburger::after {
-    content: '';
-    position: absolute;
-    width: 24px;
-    height: 2px;
-    background: var(--text-main);
-    left: 0;
-    transition: all 0.3s;
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background: var(--text-main);
+  left: 0;
+  transition: all 0.3s;
 }
 
 .hamburger::before { top: -8px; }
@@ -193,290 +291,816 @@ img {
 .nav-toggle[aria-expanded="true"] .hamburger { background: transparent; }
 .nav-toggle[aria-expanded="true"] .hamburger::before { top: 0; transform: rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .hamburger::after { top: 0; transform: rotate(-45deg); }
-.nav-toggle { display: none; background: none; border: none; cursor: pointer; }
 
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
 
-/* 5. Hero Section */
+/* ========================================
+   5. Hero Section - Ultra Modern
+   ======================================== */
 .hero-section {
-  min-height: 90vh; /* Almost full viewport */
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   position: relative;
-  /* Premium Mesh Gradient background effect */
-  background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 40%),
-              radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 40%);
+  overflow: hidden;
+  padding: 6rem 0 3rem;
+}
+
+/* Animated gradient orbs */
+.hero-section::before,
+.hero-section::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: float 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-section::before {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.4), transparent);
+  top: -150px;
+  left: -150px;
+  animation-delay: 0s;
+}
+
+.hero-section::after {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.3), transparent);
+  bottom: -100px;
+  right: -100px;
+  animation-delay: 10s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.1); }
+  66% { transform: translate(-30px, 30px) scale(0.9); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-content h1 {
-  font-size: 4.5rem; /* Large and bold */
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
   line-height: 1.1;
   margin-bottom: 1.5rem;
   font-weight: 800;
-  letter-spacing: -1.5px;
+  letter-spacing: -2px;
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .hero-content .subtitle {
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 3vw, 1.5rem);
   color: var(--primary);
   font-weight: 600;
   margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
 }
 
 .hero-content .bio {
-  font-size: 1.15rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
   color: var(--text-muted);
-  max-width: 600px;
-  margin: 0 auto 2.5rem;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  line-height: 1.8;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
 }
 
-/* 6. Buttons */
+.hero-cta {
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+/* ========================================
+   6. Buttons - Modern Gradient Design
+   ======================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.8rem 2rem;
+  padding: 1rem 2.5rem;
   border-radius: 50px;
   font-weight: 600;
   font-size: 1rem;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
-  border: 1px solid transparent;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;;
+  height: 100%;
+  background: inherit;
+  z-index: -1;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover::before {
+  transform: scale(1.05);
 }
 
 .btn-primary {
-  background: var(--primary);
+  background: var(--gradient-primary);
   color: white;
-  box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.39);
+  box-shadow: var(--shadow-xl);
 }
 
 .btn-primary:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px 0 rgba(99, 102, 241, 0.23);
+  transform: translateY(-3px);
+  box-shadow: 0 30px 60px -15px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px);
 }
 
 .btn-outline {
   background: transparent;
   color: var(--text-main);
-  border: 1px solid var(--border-color);
+  border: 2px solid var(--border-color);
+  position: relative;
+}
+
+.btn-outline::before {
+  background: var(--gradient-primary);
+  opacity: 0;
+  z-index: -1;
 }
 
 .btn-outline:hover {
-  border-color: var(--text-main);
-  background: var(--bg-card);
+  color: white;
+  border-color: transparent;
+}
+
+.btn-outline:hover::before {
+  opacity: 1;
 }
 
 .btn-block {
-    width: 100%;
+  width: 100%;
 }
 
-/* 7. Setup Section Titles */
+.btn-small {
+  padding: 0.6rem 1.5rem;
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   7. Section Titles
+   ======================================== */
 .section-title {
-  font-size: 2.5rem;
-  margin-bottom: 3rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 3.5rem;
   text-align: center;
   font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* 8. Cards (Project & Blog) - Glassmorphism */
+.page-title {
+  margin-top: 5rem;
+}
+
+.page-intro {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 700px;
+  margin: -2rem auto 4rem;
+  line-height: 1.8;
+}
+
+/* ========================================
+   8. Cards - Modern Glassmorphism & 3D
+   ======================================== */
 .projects-grid, .blog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 3rem;
+  margin-bottom: 3rem;
 }
 
 .project-card, .blog-card {
   background: var(--bg-card);
-  border-radius: 16px;
+  border-radius: 24px;
   overflow: hidden;
   border: 1px solid var(--border-color);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   height: 100%;
   display: flex;
   flex-direction: column;
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+
+.project-card::before, .blog-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 1px;
+  background: var(--gradient-primary);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s ease;
 }
 
 .project-card:hover, .blog-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--primary);
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+}
+
+.project-card:hover::before, .blog-card:hover::before {
+  opacity: 1;
 }
 
 .card-image-wrapper {
   overflow: hidden;
-  height: 220px;
+  height: 240px;
   position: relative;
+}
+
+.card-image-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.project-card:hover .card-image-wrapper::after {
+  opacity: 1;
 }
 
 .project-thumbnail {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .project-card:hover .project-thumbnail {
-  transform: scale(1.05);
+  transform: scale(1.1) rotate(1deg);
 }
 
 .project-card-content, .blog-card-content {
-  padding: 1.5rem;
+  padding: 2rem;
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
 .project-card h3, .blog-card h3 {
-  font-size: 1.35rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
   color: var(--text-main);
+  transition: color 0.3s ease;
+}
+
+.project-card:hover h3, .blog-card:hover h3 {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .project-tagline, .blog-excerpt {
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
   margin-bottom: 1.5rem;
   flex-grow: 1;
+  line-height: 1.7;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.75rem;
   margin-bottom: 1.5rem;
 }
 
 .tag {
-  font-size: 0.75rem;
-  padding: 0.25rem 0.75rem;
-  background: rgba(99, 102, 241, 0.1);
+  font-size: 0.8rem;
+  padding: 0.4rem 1rem;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
   color: var(--primary);
   border-radius: 20px;
   font-weight: 600;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  transition: all 0.3s ease;
+}
+
+.tag:hover {
+  background: var(--gradient-primary);
+  color: white;
+  transform: translateY(-2px);
 }
 
 .btn-text {
   color: var(--primary);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
+  transition: gap 0.3s ease;
 }
 
 .btn-text:hover {
-  text-decoration: underline;
+  gap: 0.75rem;
 }
 
 .blog-date {
   font-size: 0.85rem;
   color: var(--text-muted);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-/* 9. Contact Form */
+.blog-date::before {
+  content: '📅';
+}
+
+/* ========================================
+   9. About Page Styles
+   ======================================== */
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.profile-photo-large {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  flex-shrink: 0;
+}
+
+.lead-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+.about-section {
+  margin-bottom: 3rem;
+}
+
+.about-section h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+}
+
+.about-section p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.highlight {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.skill-badge {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+  color: var(--primary);
+  border-radius: 25px;
+  font-weight: 600;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  transition: all 0.3s ease;
+}
+
+.skill-badge:hover {
+  background: var(--gradient-primary);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   10. Blog Listing Styles
+   ======================================== */
+.blog-listing {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.blog-post-entry {
+  background: var(--bg-card);
+  border-radius: 24px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  border: 1px solid var(--border-color);
+  transition: all 0.4s ease;
+}
+
+.blog-post-entry:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.blog-post-entry h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.blog-post-entry h2 a {
+  color: var(--text-main);
+  transition: color 0.3s ease;
+}
+
+.blog-post-entry h2 a:hover {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.blog-meta {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.blog-post-excerpt p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.link-read-more {
+  color: var(--primary);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: gap 0.3s ease;
+}
+
+.link-read-more:hover {
+  gap: 0.75rem;
+}
+
+/* ========================================
+   11. Contact Form - Modern Design
+   ======================================== */
 .contact-wrapper {
-    max-width: 600px;
-    margin: 0 auto;
-    background: var(--bg-card);
-    padding: 3rem;
-    border-radius: 20px;
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-md);
+  max-width: 650px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  padding: 3.5rem;
+  border-radius: 32px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.1), transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.contact-header {
+  margin-bottom: 2.5rem;
+}
+
+.contact-header p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-top: 0.5rem;
 }
 
 .form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
 }
 
 .form-group {
-    margin-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--text-main);
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
 }
 
-.form-group input, .form-group textarea {
-    width: 100%;
-    padding: 0.8rem 1rem;
-    background: var(--bg-color);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    color: var(--text-main);
-    font-family: var(--font-body);
-    font-size: 1rem;
-    transition: all 0.2s;
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: var(--bg-color);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.form-group input:focus, .form-group textarea:focus {
-    outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+  transform: translateY(-2px);
 }
 
-/* 10. Animations */
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-status-message {
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ========================================
+   12. Footer Styles
+   ======================================== */
+.site-footer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  padding: 4rem 0 2rem;
+  margin-top: 6rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand p {
+  color: var(--text-muted);
+  margin-top: 1rem;
+  line-height: 1.7;
+}
+
+.footer-links h3,
+.footer-social h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+}
+
+.footer-links ul li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-icons a {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-color);
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  background: var(--gradient-primary);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+/* ========================================
+   13. Animations
+   ======================================== */
 .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .reveal.active {
-    opacity: 1;
-    transform: translateY(0);
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .delay-100 { transition-delay: 0.1s; }
 .delay-200 { transition-delay: 0.2s; }
 .delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-500 { transition-delay: 0.5s; }
 
-/* 11. Responsive */
+/* Pulse Animation */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Shine Effect */
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* ========================================
+   14. Background Pattern
+   ======================================== */
+.bg-pattern {
+  position: relative;
+  background-color: var(--bg-secondary);
+}
+
+.bg-pattern::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: radial-gradient(circle, var(--text-main) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* ========================================
+   15. Responsive Design
+   ======================================== */
 @media (max-width: 768px) {
-    .nav-links {
-        position: fixed;
-        top: 0;
-        right: 0;
-        height: 100vh;
-        width: 70%;
-        background: var(--bg-card);
-        flex-direction: column;
-        justify-content: center;
-        padding: 2rem;
-        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
-        transform: translateX(100%);
-        transition: transform 0.3s ease-in-out;
-    }
-    
-    .nav-links.active {
-        transform: translateX(0);
-    }
-    
-    .nav-toggle {
-        display: block;
-        z-index: 1100;
-    }
-    
-    .project-card, .blog-card {
-        height: auto;
-    }
+  /* Navigation */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 75%;
+    max-width: 300px;
+    background: var(--bg-card);
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .nav-links.active {
+    transform: translateX(0);
+  }
+  
+  .nav-toggle {
+    display: block;
+    z-index: 1100;
+  }
+  
+  /* Hero */
+  .hero-section {
+    min-height: 85vh;
+    padding-top: 5rem;
+  }
+  
+  .hero-content h1 {
+    letter-spacing: -1px;
+  }
+  
+  /* Cards */
+  .projects-grid, .blog-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  /* Forms */
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .contact-wrapper {
+    padding: 2rem;
+  }
+  
+  /* About */
+  .about-intro {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+  }
+  
+  .profile-photo-large {
+    width: 150px;
+    height: 150px;
+  }
+  
+  /* Footer */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  /* Spacing */
+  .section-padding {
+    padding: 4rem 0;
+  }
+  
+  .container {
+    padding: 0 1.5rem;
+  }
+}
 
-    .hero-content h1 {
-        font-size: 3rem;
-    }
-    
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .contact-wrapper {
-        padding: 1.5rem;
-    }
+@media (max-width: 480px) {
+  .section-title {
+    margin-bottom: 2rem;
+  }
+  
+  .page-intro {
+    margin-bottom: 2rem;
+  }
+  
+  .btn {
+    padding: 0.875rem 2rem;
+    font-size: 0.95rem;
+  }
 }
