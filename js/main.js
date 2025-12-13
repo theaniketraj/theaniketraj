@@ -1,12 +1,47 @@
 document.addEventListener('DOMContentLoaded', function () {
-    // Set current year in footer
-    const currentYearSpan = document.getElementById('current-year');
-    if (currentYearSpan) {
-        currentYearSpan.textContent = new Date().getFullYear();
+    
+    // 1. Scroll Animations (Intersection Observer)
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target); // Only animate once
+            }
+        });
+    }, observerOptions);
+
+    const revealElements = document.querySelectorAll('.reveal');
+    revealElements.forEach(el => observer.observe(el));
+
+    // 2. Header Scroll Effect
+    const header = document.querySelector('.site-header');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+
+    // 3. Mobile Navigation
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', !isExpanded);
+            navLinks.classList.toggle('active');
+        });
     }
 
-    // Basic Formspree AJAX submission (Optional - requires form-handler.js or integrate here)
-    // You'll need to replace YOUR_FORMSPREE_ENDPOINT
+    // 4. Contact Form Handling (Preserved & Enhanced)
     const contactForm = document.getElementById('contact-form');
     const formStatus = document.getElementById('form-status');
 
@@ -14,18 +49,47 @@ document.addEventListener('DOMContentLoaded', function () {
         contactForm.addEventListener('submit', function (event) {
             event.preventDefault();
             const formData = new FormData(contactForm);
+            
+            // Simulate button loading state
+            const btn = contactForm.querySelector('button[type="submit"]');
+            const originalBtnText = btn.textContent;
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
 
-            fetch(contactForm.action, {
+            // Use the action from the form (user handles this part) OR demo success
+            const action = contactForm.action;
+            
+            // For demo purposes if action is '#' or empty
+            if (action === '#' || !action) {
+                setTimeout(() => {
+                    btn.textContent = 'Message Sent!';
+                    btn.style.backgroundColor = '#10b981'; // Green
+                    if(formStatus) {
+                        formStatus.textContent = "Thanks! I'll be in touch.";
+                        formStatus.style.color = '#10b981';
+                    }
+                    contactForm.reset();
+                    setTimeout(() => {
+                        btn.textContent = originalBtnText;
+                        btn.disabled = false;
+                        btn.style.backgroundColor = '';
+                    }, 3000);
+                }, 1500);
+                return;
+            }
+
+            // Real fetch if action is present
+            fetch(action, {
                 method: 'POST',
                 body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
+                headers: { 'Accept': 'application/json' }
             }).then(response => {
                 if (response.ok) {
                     contactForm.reset();
-                    if (formStatus) formStatus.textContent = "Thanks for your message! I'll get back to you soon.";
-                    if (formStatus) formStatus.style.color = 'green';
+                    if (formStatus) {
+                        formStatus.textContent = "Thanks for your message! I'll get back to you soon.";
+                        formStatus.style.color = '#10b981';
+                    }
                 } else {
                     response.json().then(data => {
                         if (Object.hasOwn(data, 'errors')) {
@@ -33,12 +97,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         } else {
                             if (formStatus) formStatus.textContent = "Oops! There was a problem submitting your form.";
                         }
-                        if (formStatus) formStatus.style.color = 'red';
+                        if (formStatus) formStatus.style.color = '#ef4444';
                     })
                 }
             }).catch(error => {
                 if (formStatus) formStatus.textContent = "Oops! There was a problem submitting your form.";
-                if (formStatus) formStatus.style.color = 'red';
+                if (formStatus) formStatus.style.color = '#ef4444';
+            }).finally(() => {
+                 btn.textContent = originalBtnText;
+                 btn.disabled = false;
             });
         });
     }
