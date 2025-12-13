@@ -335,6 +335,29 @@ img {
   background: none;
   border: none;
   cursor: pointer;
+  padding: 0.5rem;
+  z-index: 1100;
+  position: relative;
+}
+
+/* Mobile Nav Overlay */
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  z-index: 999;
+}
+
+.nav-overlay.active {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* ========================================
@@ -2045,19 +2068,52 @@ img {
     top: 0;
     right: 0;
     height: 100vh;
-    width: 75%;
-    max-width: 300px;
+    width: 80%;
+    max-width: 320px;
     background: var(--bg-card);
     flex-direction: column;
-    justify-content: center;
-    padding: 2rem;
-    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 6rem 2rem 2rem;
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
     transform: translateX(100%);
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    overflow-y: auto;
   }
 
   .nav-links.active {
     transform: translateX(0);
+  }
+  
+  .nav-links li {
+    width: 100%;
+    margin: 0;
+  }
+  
+  .nav-links a {
+    display: block;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+  }
+  
+  .nav-links a:hover,
+  .nav-links a.active {
+    background: rgba(99, 102, 241, 0.1);
+    border-left-color: var(--primary);
+  }
+  
+  .nav-links a::after {
+    display: none;
+  }
+  
+  #theme-toggle-button {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 1rem 1.5rem;
+    border-radius: 0;
   }
 
   .nav-toggle {
@@ -2185,19 +2241,92 @@ img {
   .container {
     padding: 0 1.5rem;
   }
+  
+  /* Improve touch targets */
+  .btn {
+    min-height: 48px;
+    padding: 1rem 2rem;
+  }
+  
+  /* Better text sizing */
+  .about-section h2,
+  .blog-post-content h2 {
+    font-size: 1.75rem;
+  }
+  
+  /* Card improvements */
+  .project-card,
+  .blog-card,
+  .blog-post-card {
+    margin-bottom: 1.5rem;
+  }
 }
 
 @media (max-width: 480px) {
   .section-title {
     margin-bottom: 2rem;
+    font-size: 2rem;
   }
 
   .page-intro {
     margin-bottom: 2rem;
+    font-size: 1rem;
   }
 
   .btn {
     padding: 0.875rem 2rem;
     font-size: 0.95rem;
+  }
+  
+  /* Hero adjustments */
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-content .subtitle {
+    font-size: 1rem;
+  }
+  
+  .hero-content .bio {
+    font-size: 0.95rem;
+  }
+  
+  /* Featured post mobile */
+  .featured-post-content {
+    padding: 1.5rem;
+  }
+  
+  .featured-post-content h2 {
+    font-size: 1.5rem;
+  }
+  
+  /* Blog post hero */
+  .blog-post-title {
+    font-size: 1.75rem;
+  }
+  
+  .author-avatar-large {
+    width: 48px;
+    height: 48px;
+  }
+  
+  /* Skills */
+  .skill-category {
+    padding: 1.5rem;
+  }
+  
+  .skill-category-icon {
+    font-size: 2rem;
+  }
+  
+  /* Spacing improvements */
+  .section-padding {
+    padding: 3rem 0;
+  }
+  
+  .about-section,
+  .experience-section,
+  .education-section {
+    margin-bottom: 2rem;
   }
 }

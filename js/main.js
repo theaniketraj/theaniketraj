@@ -20,27 +20,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // 2. Header Scroll Effect
   const header = document.querySelector(".site-header");
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-      header.classList.add("scrolled");
-    } else {
-      header.classList.remove("scrolled");
-    }
-  });
-
-  // 3. Mobile Navigation
-  const navToggle = document.querySelector(".nav-toggle");
-  const navLinks = document.querySelector(".nav-links");
-
-  if (navToggle && navLinks) {
-    navToggle.addEventListener("click", () => {
-      const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
-      navToggle.setAttribute("aria-expanded", !isExpanded);
-      navLinks.classList.toggle("active");
+  if (header) {
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
     });
   }
 
-  // 4. Contact Form Handling (Preserved & Enhanced)
+  // 3. Contact Form Handling (Preserved & Enhanced)
   const contactForm = document.getElementById("contact-form");
   const formStatus = document.getElementById("form-status");
 
