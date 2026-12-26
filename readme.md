@@ -1,19 +1,3 @@
-<div align="center">
-
-# Aniket Raj
-
-**SDE · Systems & AI**
-
-Building systems that keep their promises, even when the network doesn't.
-
-[![LinkedIn](https://custom-icon-badges.demolab.com/badge/LinkedIn-30363D?logo=linkedin-white&logoColor=white)](https://linkedin.com/in/theaniketraj)
-[![Portfolio](https://img.shields.io/badge/Portfolio-30363D?style=flat-square&logo=netlify&logoColor=white)](https://theaniketraj.netlify.app)
-[![Email](https://img.shields.io/badge/Email-30363D?style=flat-square&logo=Gmail&logoColor=white)](mailto:cs2258.diatm@gmail.com)
-
-</div>
-
----
-
 ## Current focus - [Lexum](https://lexumhq.netlify.app)
 
 A deterministic orchestration system for managing distributed software environments.
@@ -21,6 +5,8 @@ A deterministic orchestration system for managing distributed software environme
 - Designed around reliability, idempotent operations, and control-plane workloads.
 - Exploring compiler-inspired abstractions and effect-handling mechanisms for external integrations.
 - Developing CLI and runtime components to define and enforce system-state convergence.
+
+---
 
 ## Tech Stack
 
@@ -34,6 +20,18 @@ A deterministic orchestration system for managing distributed software environme
 
 <div align=center>
 
-![](https://komarev.com/ghpvc/?username=theaniketraj&color=30363D)
+Building Systems that keep their promises, even when the network doesn't.
+
+[![LinkedIn](https://custom-icon-badges.demolab.com/badge/LinkedIn-30363D?logo=linkedin-white&logoColor=white)](https://linkedin.com/in/theaniketraj)
+[![Portfolio](https://img.shields.io/badge/Portfolio-30363D?style=flat-square&logo=netlify&logoColor=white)](https://theaniketraj.netlify.app)
+[![Email](https://img.shields.io/badge/Email-30363D?style=flat-square&logo=Gmail&logoColor=white)](mailto:cs2258.diatm@gmail.com)
+
+</div>
+
+---
+
+<div align=center>
+
+![Profile Views](https://komarev.com/ghpvc/?username=theaniketraj&color=30363D)
 
 </div>
